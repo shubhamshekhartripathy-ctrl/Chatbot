@@ -1,0 +1,29 @@
+# Secrets
+.env
+
+# ChromaDB vector store (generated data, not source)
+chroma_db/
+
+# SQLite databases (LangGraph conversation checkpoints)
+chatbot.db
+chatbot.db-shm
+chatbot.db-wal
+
+# Python virtual environment
+env/
+venv/
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# OS artifacts
+.DS_Store
+Thumbs.db

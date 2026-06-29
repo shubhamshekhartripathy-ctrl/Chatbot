@@ -1,0 +1,19 @@
+services:
+  chatbot:
+    build: .
+    container_name: chatbot_app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Persist the ChromaDB vector store (uploaded PDF embeddings)
+      - ./chroma_db:/app/chroma_db
+      # Persist LangGraph SQLite checkpoint (full conversation history)
+      - ./chatbot.db:/app/chatbot.db
+      # Persist JSON metadata files
+      - ./document_metadata.json:/app/document_metadata.json
+      - ./thread_titles.json:/app/thread_titles.json
+    restart: unless-stopped
+    # Optional: resource limits to prevent runaway memory usage
+    # mem_limit: 2g
